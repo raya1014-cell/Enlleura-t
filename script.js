@@ -1,5 +1,5 @@
 // CANVIA AQUEST ENLLAÇ per l'adreça real de la teva web
-const INVITE_URL = 'https://raya1014-cell.github.io/Enlleura-t/.';
+const INVITE_URL = 'https://raya1014-cell.github.io/Enlleura-t/';
 const INVITE_TEXT = 'Vine a fer voluntariat amb mi a Enlleura’t!';
 
 const STORAGE_KEY = 'enlleuraProgressV3';
