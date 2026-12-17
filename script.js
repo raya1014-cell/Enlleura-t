@@ -1,3 +1,5 @@
+const INVITE_URL = 'https://raya1014-cell.github.io/Enlleura-t/.';
+const INVITE_TEXT = 'Vine a fer voluntariat amb mi a Enlleura’t!';
 const STORAGE_KEY = 'enlleuraProgressV3';
 const LEVELS = [
   { name: 'Explorador', min: 0, next: 300 },
