@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enlleura't · Voluntariat jove</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">e!</div><div><strong>Enlleura't</strong><small>ELS DISSABTES · MATARÓ</small></div></div>
+  <div><div class="nav-label">MENÚ PRINCIPAL</div>
+  <nav id="nav">
+    <button class="active" data-page="inicio">⌂ &nbsp; Inici</button>
+    <button data-page="perfil">◉ &nbsp; El meu perfil</button>
+    <button data-page="com-ajudar">✳ &nbsp; Com puc ajudar?</button>
+    <button data-page="oportunitats">▦ &nbsp; Oportunitats de voluntariat</button>
+    <button data-page="inscripcions">▤ &nbsp; Les meves inscripcions</button>
+    <button data-page="impacte">★ &nbsp; El meu impacte</button>
+    <button data-page="entitat">ⓘ &nbsp; L’entitat</button>
+  </nav></div>
+  <div class="sidebar-note"><b>30 anys fent comunitat</b>Una nova manera de connectar joves, activitats i experiències.</div>
+</aside>
+<main>
+  <div class="topbar"><div><div class="eyebrow">Plataforma de voluntariat juvenil</div><div class="muted">Una comunitat que es mou amb tu</div></div></div>
+
+  <section class="panel active" id="inicio">
+    <div class="hero"><div><span class="tag" style="background:#ffffff30;color:white">LA TEVA COMUNITAT · EL TEU TEMPS</span><h2>El teu pròxim dissabte pot canviar moltes coses.</h2><p>Uneix-te al voluntariat juvenil i ajuda a crear moments especials per als infants. Amb una mica del teu temps, pots fer molt!</p><button class="btn light" onclick="showPage('com-ajudar')">Vull fer voluntariat.&nbsp; →</button></div><div class="hero-mark"><img class="hero-logo" src="logo-enlleurat.webp" alt="Enlleura’t · Els dissabtes · Sumem X Ajudar"></div></div>
+    <div class="section-head"><h2>El teu impacte, pas a pas</h2><span>Dades de demostració</span></div>
+    <div class="grid">
+      <div class="card"><div class="iconbox">⏱</div><div class="metric" id="hoursMetric">0 h</div><div class="muted">Hores de voluntariat</div></div>
+      <div class="card"><div class="iconbox">✳</div><div class="metric" id="pointsMetric">0</div><div class="muted">Punts aconseguits</div></div>
+      <div class="card"><div class="iconbox">♡</div><div class="metric" id="activitiesMetric">0</div><div class="muted">Activitats realitzades</div></div>
+    </div>
+    <div class="card level-card" id="homeLevelCard">
+      <div class="level-top"><div><div class="eyebrow">EL TEU NIVELL</div><div class="level-name" id="homeLevelName">Explorador</div><div class="muted"><strong id="homeXp">0 XP</strong> · <span id="homeXpRemaining">300 XP per al nivell següent</span></div></div><div class="level-emblem">✦</div></div>
+      <div class="progress"><span id="homeLevelProgress" style="width:0%"></span></div>
+      <div class="muted">Cada voluntariat completat (2 h i 30 min) suma 1 punt i 100 XP.</div>
+    </div>
+    <div class="section-head"><h2>Activitats per a tu</h2><span>Selecció d’exemple</span></div>
+    <div class="card activity"><div class="iconbox">⚽</div><div><h3>Jocs esportius infantils</h3><p>Esport · Dissabte · 10:00–12:30</p></div><div class="right"><span class="tag">92% MATCH</span></div></div>
+    <div class="card activity" style="margin-top:10px"><div class="iconbox">🎨</div><div><h3>Taller creatiu</h3><p>Art · Dissabte · 16:00–18:30</p></div><div class="right"><span class="tag">85% MATCH</span></div></div>
+    <div class="notice">Prototip conceptual: els noms, les activitats, les xifres i els perfils són ficticis. No representen dades reals d’Enlleura’t.</div>
+  </section>
+
+  <section class="panel" id="perfil">
+    <div class="eyebrow">PERSONALITZA LA TEVA EXPERIÈNCIA</div><h1>El meu perfil</h1><p class="sub">Explica’ns què t’agrada i quan pots participar.</p>
+    <div class="card level-card profile-level">
+      <div class="level-top"><div><div class="eyebrow">EL TEU PROGRÉS</div><div class="level-name" id="profileLevelName">Explorador</div><div class="muted"><strong id="profileXp">0 XP</strong> · <span id="profileXpRemaining">300 XP per al nivell següent</span></div></div><div class="level-emblem">🏅</div></div>
+      <div class="progress"><span id="profileLevelProgress" style="width:0%"></span></div>
+      <div class="level-stats"><span><strong id="profilePoints">0</strong> punts disponibles</span><span><strong id="profileSessions">0</strong> voluntariats completats</span><span><strong id="profileHours">0 h</strong> de voluntariat</span></div>
+      <button class="btn" onclick="registerVolunteering()">Registrar un voluntariat completat (+1 punt · +100 XP)</button>
+      <p class="muted small-note">Demostració: en una plataforma real, l’organització hauria de validar l’assistència abans d’afegir punts i experiència.</p>
+    </div>
+    <div class="two-col" style="margin-top:20px">
+      <div class="card">
+        <h2 style="margin-top:0">Sobre mi</h2>
+        <div class="field"><label>Nom</label><input id="name" value="Laia" placeholder="El teu nom"></div>
+        <div class="field"><label>Què t’interessa?</label><div class="chips" id="interestChips"><button class="chip selected">Esport</button><button class="chip">Art</button><button class="chip">Educació</button><button class="chip">Natura</button><button class="chip">Música</button><button class="chip">Tecnologia</button></div></div>
+        <div class="field"><label>Disponibilitat habitual</label><div class="chips" id="availabilityChips"><button class="chip selected">1 dissabte/mes</button><button class="chip">2 dissabtes/mes</button><button class="chip">Cada dissabte</button><button class="chip">Puntualment</button></div></div>
+        <div class="field"><label>Quin tipus de compromís prefereixes?</label><select id="commitment"><option>Flexible, segons la disponibilitat</option><option>Continuat</option><option>Activitats puntuals</option></select></div>
+        <button class="btn" onclick="saveProfile()">Desa el perfil</button>
+      </div>
+      <div class="card"><div class="iconbox">✦</div><h2>Un perfil que evoluciona amb tu</h2><p class="muted">Els teus interessos i la teva disponibilitat ajuden a trobar activitats més adequades. Pots actualitzar les teves preferències quan canviïn els teus horaris.</p><div class="notice">La disponibilitat i les modalitats de participació s’han de validar amb l’organització per garantir la continuïtat i el bon funcionament de les activitats.</div></div>
+    </div>
+  </section>
+
+  <section class="panel" id="com-ajudar">
+    <div class="eyebrow">PARTICIPA I COL·LABORA</div>
+    <h1>Com puc ajudar?</h1>
+    <p class="sub">Tria un dissabte i apunta’t a una jornada de voluntariat. Cada jornada dura 2 hores i 30 minuts.</p>
+    <div class="card" style="margin-top:20px">
+      <h2 style="margin-top:0">Dissabtes disponibles</h2>
+      <p class="muted">Aquest calendari és una demostració. Les dates definitives les publicarà l’equip d’Enlleura’t.</p>
+      <div class="activity"><div class="iconbox">🗓️</div><div><h3>Proper dissabte</h3><p>10:00–12:30 · Activitat de suport comunitari</p><span class="tag">Places disponibles</span></div><div class="right"><button class="btn" onclick="joinActivity('Jornada de suport comunitari')">Apunta-m’hi</button></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🎲</div><div><h3>Dissabte següent</h3><p>10:00–12:30 · Jocs i activitats al casal</p><span class="tag">Places disponibles</span></div><div class="right"><button class="btn" onclick="joinActivity('Jocs i activitats al casal')">Apunta-m’hi</button></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🌿</div><div><h3>Un altre dissabte</h3><p>10:00–12:30 · Activitat a l’aire lliure</p><span class="tag">Places disponibles</span></div><div class="right"><button class="btn" onclick="joinActivity('Activitat a l’aire lliure')">Apunta-m’hi</button></div></div>
+    </div>
+    <div class="section-head"><h2>Com funciona?</h2></div>
+    <div class="grid">
+      <div class="card"><div class="iconbox">1</div><h3>Tria una jornada</h3><p class="muted">Consulta les dates i les activitats disponibles.</p></div>
+      <div class="card"><div class="iconbox">2</div><h3>Fes la inscripció</h3><p class="muted">Apunta’t a l’activitat que més t’interessi.</p></div>
+      <div class="card"><div class="iconbox">3</div><h3>Participa i suma</h3><p class="muted">Quan l’organització validi la teva assistència, sumaràs 1 punt i 100 XP.</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="oportunitats">
+    <div class="eyebrow">ACTIVITATS I EXPERIÈNCIES</div>
+    <h1>Oportunitats de voluntariat</h1>
+    <p class="sub">Descobreix activitats de voluntariat, amb infants, al casal i a l’aire lliure.</p>
+    <div class="card" style="margin-top:20px">
+      <div class="activity"><div class="iconbox">⚽</div><div><h3>Jocs esportius infantils</h3><p>Suport a infants durant jocs i activitats esportives.</p><p class="muted">Dissabte · 10:00–12:30 · Casal</p><span class="tag">Infància · Esport</span></div><div class="right"><button class="btn" onclick="joinActivity('Jocs esportius infantils')">Inscriu-m’hi</button></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🎲</div><div><h3>Tarda de jocs de taula</h3><p>Prepara els jocs i acompanya els participants en una activitat al casal.</p><p class="muted">Dissabte · 10:00–12:30 · Casal</p><span class="tag">Comunitat · Lleure</span></div><div class="right"><button class="btn" onclick="joinActivity('Tarda de jocs de taula')">Inscriu-m’hi</button></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🥾</div><div><h3>Excursió a la muntanya</h3><p>Col·labora en l’acompanyament i el suport del grup durant una sortida a la natura.</p><p class="muted">Dissabte · 10:00–12:30 · Entorn natural</p><span class="tag">Natura · Excursió</span></div><div class="right"><button class="btn" onclick="joinActivity('Excursió a la muntanya')">Inscriu-m’hi</button></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🎄</div><div><h3>Visita al mercat de Nadal</h3><p>Acompanya el grup en una sortida i ajuda en l’organització de l’activitat.</p><p class="muted">Dissabte · Horari per confirmar</p><span class="tag">Sortida · Comunitat</span></div><div class="right"><button class="btn" onclick="joinActivity('Visita al mercat de Nadal')">Inscriu-m’hi</button></div></div>
+    </div>
+    <div class="notice">Les activitats i els horaris mostrats són exemples de la demostració. Les convocatòries reals han de ser confirmades per l’equip d’Enlleura’t.</div>
+  </section>
+
+  <section class="panel" id="inscripcions">
+    <div class="eyebrow">EL TEU RECORREGUT</div>
+    <h1>Les meves inscripcions</h1>
+    <p class="sub">Consulta les activitats a les quals t’has apuntat i les que ja has completat.</p>
+    <div class="card" style="margin-top:20px">
+      <div class="section-head" style="margin-top:0"><h2>Voluntariats completats</h2><span class="tag">3 dissabtes consecutius</span></div>
+      <div class="activity"><div class="iconbox">🎄</div><div><h3>Excursió al mercat de Nadal</h3><p>Primera setmana · Sortida en grup al mercat de Nadal.</p><span class="tag">Realitzat</span></div><div class="right"><strong>2 h 30 min</strong></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🎲</div><div><h3>Activitat de jocs de taula al casal</h3><p>Segona setmana · Preparació i dinamització d’una activitat de jocs de taula al mateix casal.</p><span class="tag">Realitzat</span></div><div class="right"><strong>2 h 30 min</strong></div></div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+      <div class="activity"><div class="iconbox">🥾</div><div><h3>Excursió a la muntanya</h3><p>Tercera setmana · Sortida a la muntanya i acompanyament del grup.</p><span class="tag">Realitzat</span></div><div class="right"><strong>2 h 30 min</strong></div></div>
+    </div>
+    <div class="grid" style="margin-top:16px">
+      <div class="card"><div class="muted">Voluntariats completats</div><div class="metric" id="completedSignupCount">3</div></div>
+      <div class="card"><div class="muted">Hores acumulades</div><div class="metric">7,5 h</div></div>
+      <div class="card"><div class="muted">Punts i experiència inicials</div><div class="metric">3 punts · 300 XP</div></div>
+    </div>
+    <div class="card" style="margin-top:16px"><h2 style="margin-top:0">Sol·licituds noves</h2><div id="pendingSignups" class="muted">Encara no tens cap nova sol·licitud pendent.</div></div>
+    <div class="notice">Les tres activitats completades són exemples de demostració que representen tres setmanes consecutives. En una versió real, l’organització validaria cada assistència.</div>
+  </section>
+
+  <section class="panel" id="impacte">
+    <div class="eyebrow">EL VALOR DE LA TEVA PARTICIPACIÓ</div>
+    <h1>El meu impacte</h1>
+    <p class="sub">Tot el que has aportat a través del voluntariat: temps, punts, experiència i reconeixements.</p>
+    <div class="grid" style="margin:20px 0">
+      <div class="card"><div class="muted">Hores de voluntariat</div><div class="metric" id="impactHours">7,5 h</div><div class="muted">2 h i 30 min per jornada</div></div>
+      <div class="card"><div class="muted">Punts disponibles</div><div class="metric" id="impactPoints">3</div><div class="muted">Pots bescanviar-los per recompenses</div></div>
+      <div class="card"><div class="muted">Experiència acumulada</div><div class="metric" id="impactXp">300 XP</div><div class="muted">100 XP per voluntariat completat</div></div>
+    </div>
+    <div class="card level-card">
+      <div class="level-top"><div><div class="eyebrow">EL TEU NIVELL ACTUAL</div><div class="level-name" id="impactLevelName">Col·laborador</div><div class="muted"><strong id="impactLevelXp">300 XP</strong> · <span id="impactXpRemaining">400 XP per al nivell següent</span></div></div><div class="level-emblem">🏅</div></div>
+      <div class="progress"><span id="impactLevelProgress" style="width:0%"></span></div>
+      <div class="muted">Explorador: 0–299 XP · Col·laborador: 300–699 XP · Compromès: 700–1.499 XP · Llegenda: 1.500 XP o més.</div>
+    </div>
+    <div class="card rewards-balance" style="margin-top:18px">
+      <div><div class="muted">Punts disponibles per bescanviar</div><div class="points"><span id="rewardPoints">3</span> <small style="font-size:14px">punts</small></div></div>
+      <div class="reward-level"><div class="muted">Nivell actual</div><strong id="rewardLevelName">Col·laborador</strong><div class="muted" id="rewardXp">300 XP</div></div>
+    </div>
+    <div class="section-head"><h2>Tria la teva recompensa</h2><span>Els punts es descompten en bescanviar</span></div>
+    <div class="reward-grid">
+      <article class="card reward-card"><div class="iconbox">🎟️</div><span class="tag">25 PUNTS</span><h3>60% de descompte</h3><p class="muted">Un 60% de descompte en activitats d’oci.</p><button class="btn reward-button" id="redeem25" onclick="redeemReward(25,'Descompte del 60% en activitats d’oci')">Bescanvia per 25 punts</button></article>
+      <article class="card reward-card"><div class="iconbox">🎢</div><span class="tag">45 PUNTS</span><h3>Experiència especial</h3><p class="muted">Una invitació a una experiència especial en un parc d’atraccions, hotel o càmping.</p><button class="btn reward-button" id="redeem45" onclick="redeemReward(45,'Invitació a una experiència especial')">Bescanvia per 45 punts</button></article>
+      <article class="card reward-card"><div class="iconbox">📜</div><span class="tag">65 PUNTS</span><h3>Certificat de voluntariat</h3><p class="muted">Un certificat que podràs incloure al teu currículum (CV).</p><button class="btn reward-button" id="redeem65" onclick="redeemReward(65,'Certificat de voluntariat per al CV')">Bescanvia per 65 punts</button></article>
+    </div>
+    <div class="section-head"><h2>Historial de bescanvis</h2></div>
+    <div class="card"><div id="redemptionHistory" class="muted">Encara no has bescanviat cap recompensa.</div></div>
+    <div class="notice">Les recompenses són una proposta de demostració. La disponibilitat, les condicions i les entitats col·laboradores s’hauran de confirmar abans de posar-les en marxa.</div>
+  
+  </section>
+  <section class="panel" id="entitat">
+    <div class="eyebrow">CONEIX EL PROJECTE</div>
+    <h1>L’entitat</h1>
+    <p class="sub">Descobreix Enlleura’t, el projecte que hi ha darrere de la plataforma.</p>
+    <div class="card" style="margin-top:20px">
+      <div class="entity-hero"><img src="logo-enlleurat.webp" alt="Logotip d’Enlleura’t" class="entity-logo"><div><div class="eyebrow">SUMEM X AJUDAR</div><h2>Enlleura’t</h2><p class="muted">Una iniciativa per connectar joves, activitats i experiències de voluntariat.</p></div></div>
+      <h2>La nostra història</h2>
+      <p>Enlleura’t es presenta com un projecte amb 30 anys fent comunitat. Al llarg d’aquesta trajectòria, la idea central és crear vincles entre les persones, promoure la participació i oferir espais on tothom pugui aportar el seu temps i les seves habilitats.</p>
+      <p>Amb aquesta plataforma, el projecte vol apropar el voluntariat als joves d’una manera més accessible: donant a conèixer activitats, facilitant les inscripcions i fent visible l’impacte de cada col·laboració.</p>
+      <h2>Què volem aconseguir?</h2>
+      <div class="grid">
+        <div class="card"><div class="iconbox">🤝</div><h3>Crear comunitat</h3><p class="muted">Connectar joves, entitats i persones del territori.</p></div>
+        <div class="card"><div class="iconbox">💛</div><h3>Fomentar el voluntariat</h3><p class="muted">Facilitar experiències de participació i ajuda mútua.</p></div>
+        <div class="card"><div class="iconbox">🌱</div><h3>Generar impacte</h3><p class="muted">Reconèixer el temps, la implicació i les aportacions de cada persona.</p></div>
+      </div>
+      <h2 style="margin-top:22px">La plataforma Enlleura’t</h2>
+      <p>La plataforma reuneix en un mateix espai el perfil de cada jove, les oportunitats de voluntariat, les inscripcions, el seguiment de les hores i el sistema de punts i nivells.</p>
+    </div>
+    <div class="notice">La informació històrica d’aquest apartat és una presentació inicial basada en la informació disponible al projecte. Abans de publicar-la, caldrà validar amb l’entitat l’any de fundació, els fets destacats i les dades oficials de la seva trajectòria.</div>
+  </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+  <script src="script.js" defer></script>
+<footer class="footer">
+    <p>© 2026 Enlleura't · Tots els drets reservats</p>
+    <p class="instagram">
+    <i class="fa-brands fa-instagram"></i>
+    @Enlleurat
+</p>
+</footer>
+</body>
+</html>
