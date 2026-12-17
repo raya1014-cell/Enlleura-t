@@ -103,3 +103,5 @@ h1{font-size:clamp(27px,4vw,39px);line-height:1.12;margin:7px 0 9px;letter-spaci
     font-weight: 600;
     margin: 0;
 }
+.invite-row{display:flex;gap:10px;flex-wrap:wrap}
+.field .invite-row input{flex:1;min-width:200px;width:auto}
