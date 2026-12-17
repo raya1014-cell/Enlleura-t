@@ -1,5 +1,7 @@
-const INVITE_URL = 'https://raya1014-cell.github.io/Enlleura-t/.';
+// CANVIA AQUEST ENLLAÇ per l'adreça real de la teva web
+const INVITE_URL = 'https://LA-TEVA-WEB.com';
 const INVITE_TEXT = 'Vine a fer voluntariat amb mi a Enlleura’t!';
+
 const STORAGE_KEY = 'enlleuraProgressV3';
 const LEVELS = [
   { name: 'Explorador', min: 0, next: 300 },
@@ -113,4 +115,21 @@ function renderPendingSignups() {
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => { updateProgressUI(); renderPendingSignups(); });
+function setupInvite() {
+  document.getElementById('inviteLink').value = INVITE_URL;
+  const message = encodeURIComponent(`${INVITE_TEXT} ${INVITE_URL}`);
+  document.getElementById('inviteWhatsapp').href = `https://wa.me/?text=${message}`;
+  document.getElementById('inviteEmail').href = `mailto:?subject=${encodeURIComponent('Et convido a Enlleura’t')}&body=${message}`;
+}
+async function copyInviteLink() {
+  const input = document.getElementById('inviteLink');
+  try {
+    await navigator.clipboard.writeText(input.value);
+    toast('Enllaç copiat!');
+  } catch (error) {
+    input.select();
+    toast('Prem Ctrl+C per copiar l’enllaç.');
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => { updateProgressUI(); renderPendingSignups(); setupInvite(); });
