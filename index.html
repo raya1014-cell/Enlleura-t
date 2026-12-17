@@ -14,6 +14,7 @@
   <div><div class="nav-label">MENÚ PRINCIPAL</div>
   <nav id="nav">
     <button class="active" data-page="inicio">⌂ &nbsp; Inici</button>
+    <button data-page="convida">♡ &nbsp; Convida el teu amic</button>
     <button data-page="perfil">◉ &nbsp; El meu perfil</button>
     <button data-page="com-ajudar">✳ &nbsp; Com puc ajudar?</button>
     <button data-page="oportunitats">▦ &nbsp; Oportunitats de voluntariat</button>
@@ -154,6 +155,20 @@
     <div class="notice">Les recompenses són una proposta de demostració. La disponibilitat, les condicions i les entitats col·laboradores s’hauran de confirmar abans de posar-les en marxa.</div>
   
   </section>
+  <section class="panel" id="convida">
+  <div class="eyebrow">FEM CRÉIXER LA COMUNITAT</div>
+  <h1>Convida el teu amic</h1>
+  <p class="sub">Copia l’enllaç i comparteix-lo amb els teus amics.</p>
+  <div class="card" style="margin-top:20px">
+    <div class="field">
+      <label for="inviteLink">Enllaç de la web</label>
+      <div class="invite-row">
+        <input id="inviteLink" type="text" readonly value="https://LA-TEVA-WEB.com">
+        <button class="btn" onclick="copyInviteLink()">Copia l’enllaç</button>
+      </div>
+    </div>
+  </div>
+</section>
   <section class="panel" id="entitat">
     <div class="eyebrow">CONEIX EL PROJECTE</div>
     <h1>L’entitat</h1>
